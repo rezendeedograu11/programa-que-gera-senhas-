@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Senhas</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+    }
+
+    .container{
+        background:white;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        width:400px;
+        text-align:center;
+    }
+
+    h1{
+        margin-bottom:20px;
+        color:#333;
+    }
+
+    .senha-box{
+        display:flex;
+        margin-bottom:20px;
+    }
+
+    .senha-box input{
+        flex:1;
+        padding:10px;
+        border:2px solid #ddd;
+        border-radius:8px 0 0 8px;
+        font-size:16px;
+    }
+
+    .senha-box button{
+        padding:10px 15px;
+        border:none;
+        background:#4facfe;
+        color:white;
+        cursor:pointer;
+        border-radius:0 8px 8px 0;
+    }
+
+    .opcoes{
+        text-align:left;
+        margin-bottom:20px;
+    }
+
+    .opcoes label{
+        display:block;
+        margin:8px 0;
+    }
+
+    button.gerar{
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:8px;
+        background:#28a745;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+    }
+
+    button.gerar:hover{
+        background:#218838;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Gerador de Senhas</h1>
+
+    <div class="senha-box">
+        <input type="text" id="senha" readonly>
+        <button onclick="copiarSenha()">Copiar</button>
+    </div>
+
+    <div class="opcoes">
+        <label>
+            Tamanho:
+            <input type="number" id="tamanho" value="12" min="4" max="50">
+        </label>
+
+        <label>
+            <input type="checkbox" id="maiusculas" checked>
+            Letras maiúsculas
+        </label>
+
+        <label>
+            <input type="checkbox" id="numeros" checked>
+            Números
+        </label>
+
+        <label>
+            <input type="checkbox" id="simbolos" checked>
+            Símbolos
+        </label>
+    </div>
+
+    <button class="gerar" onclick="gerarSenha()">
+        Gerar Senha
+    </button>
+</div>
+
+<script>
+function gerarSenha() {
+    const tamanho = document.getElementById("tamanho").value;
+    const usarMaiusculas = document.getElementById("maiusculas").checked;
+    const usarNumeros = document.getElementById("numeros").checked;
+    const usarSimbolos = document.getElementById("simbolos").checked;
+
+    let caracteres = "abcdefghijklmnopqrstuvwxyz";
+
+    if (usarMaiusculas) {
+        caracteres += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    }
+
+    if (usarNumeros) {
+        caracteres += "0123456789";
+    }
+
+    if (usarSimbolos) {
+        caracteres += "!@#$%^&*()_+-=[]{}|;:,.<>?";
+    }
+
+    let senha = "";
+
+    for (let i = 0; i < tamanho; i++) {
+        const indice = Math.floor(Math.random() * caracteres.length);
+        senha += caracteres[indice];
+    }
+
+    document.getElementById("senha").value = senha;
+}
+
+function copiarSenha() {
+    const campoSenha = document.getElementById("senha");
+
+    if (campoSenha.value === "") {
+        alert("Gere uma senha primeiro!");
+        return;
+    }
+
+    navigator.clipboard.writeText(campoSenha.value);
+    alert("Senha copiada!");
+}
+
+// Gera uma senha ao abrir a página
+gerarSenha();
+</script>
+
+</body>
+</html>
